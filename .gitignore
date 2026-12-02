@@ -29,3 +29,7 @@ publish/
 
 # SCIP index (generated)
 /index.scip
+
+# Nix flake build outputs
+result
+.direnv/
