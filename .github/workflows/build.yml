@@ -6,6 +6,8 @@ on:
   pull_request:
     branches:
     - main
+permissions:
+  contents: read
 jobs:
   compile:
     runs-on: ${{ matrix.os }}
@@ -24,10 +26,11 @@ jobs:
           - os: macos-latest
             platform: darwin-arm64
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
+        persist-credentials: false
         submodules : recursive
-    - uses: actboy168/setup-luamake@master
+    - uses: actboy168/setup-luamake@a2b8065b3aed358c5c65b9bab528463711df2f07 # master
     - if: matrix.platform == 'linux-x64' || matrix.platform == 'linux-arm64'
       run: |
         sudo apt-get update && sudo apt-get install -y libiberty-dev
@@ -48,7 +51,7 @@ jobs:
       run: python3 test/dap/run.py --suite p0
     - name: upload failure artifacts
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
         name: failure-artifacts-${{ matrix.platform }}
         path: artifacts/

@@ -1,0 +1,14 @@
+# zizmor configuration — estate CI set (2026-12-09).
+# Documented acceptances only; everything not listed here is enforced.
+rules:
+  adhoc-packages:
+    ignore:
+      # clang-format.yml / build.yml / release.yml: distro packages
+      # installed with apt-get (clang-format-15, libiberty-dev).
+      # apt version pinning is not portable across Ubuntu point
+      # releases; the package names themselves are version-scoped
+      # where it matters (clang-format-15). Accepted and recorded
+      # in the CI-set application record (2026-12-09).
+      - clang-format.yml
+      - build.yml
+      - release.yml
