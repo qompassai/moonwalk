@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "ai.qompass/identity": {
+        "about": "https://qompass.ai/about",
+        "contact": "mailto:map@qompass.ai",
+        "cratesIoMaintainer": "https://crates.io/users/PhaedrusFlow",
+        "githubMaintainer": "https://github.com/PhaedrusFlow",
+        "githubOrganization": "https://github.com/qompassai",
+        "gitlabMaintainer": "https://gitlab.com/PhaedrusFlow",
+        "huggingFace": "https://huggingface.co/qompass",
+        "mcpCatalog": "https://qompass.ai/solutions/mcp-servers/",
+        "orcid": "https://orcid.org/0000-0002-0302-4812",
+        "publisher": "Qompass AI",
+        "zenodoCommunity": "https://zenodo.org/communities/qompassai"
+      },
+      "ai.qompass/moonwalk/generated-from": {
+        "date": "2026-12-11",
+        "generator": "fleet shape-cure lane C 2026-12-11 (authored from repo manifest + README; not install-generated)",
+        "sourceCommit": "8d29f30"
+      }
+    }
+  },
+  "description": "Moonwalk is Qompass AI's Lua debugger: a Debug Adapter Protocol server for Lua 5.1-5.5 and LuaJIT, shipped with a native launcher and per-version runtimes. This identity enrolment is authored from the repo: moonwalk's surface is DAP, not MCP; the card is a discovery record carrying the /opt invocation of record.",
+  "name": "ai.qompass/moonwalk",
+  "packages": [],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/qompassai/moonwalk"
+  },
+  "title": "Moonwalk",
+  "version": "2.3.0",
+  "websiteUrl": "https://github.com/qompassai/moonwalk"
+}

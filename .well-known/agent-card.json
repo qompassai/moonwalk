@@ -1,0 +1,61 @@
+{
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "This agent's interface is MCP over stdio, not A2A. The card is a capability manifest and discovery record, not an A2A endpoint declaration; no A2A endpoint exists for this agent. The params carry the invocation facts a client config generator needs to wire this server from the card alone.",
+        "params": {
+          "generatedFrom": {
+            "date": "2026-12-11",
+            "generator": "fleet shape-cure lane C 2026-12-11 (authored from repo manifest + README; not install-generated)",
+            "sourceCommit": "8d29f30"
+          },
+          "implementation": "dap",
+          "interface": "dap",
+          "invocation": {
+            "args": [],
+            "command": "/opt/moonwalk/bin/moonwalk",
+            "protocolEra": "2026-07-28",
+            "transport": "stdio"
+          },
+          "registryName": "ai.qompass/moonwalk"
+        },
+        "required": false,
+        "uri": "https://qompass.ai/extensions/mcp-interface/v1"
+      }
+    ],
+    "pushNotifications": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "description": "Moonwalk is Qompass AI's Lua debugger: a Debug Adapter Protocol server for Lua 5.1-5.5 and LuaJIT, shipped with a native launcher and per-version runtimes. This identity enrolment is authored from the repo: moonwalk's surface is DAP, not MCP; the card is a discovery record carrying the /opt invocation of record.",
+  "documentationUrl": "https://github.com/qompassai/moonwalk",
+  "name": "Moonwalk",
+  "provider": {
+    "organization": "Qompass AI",
+    "url": "https://qompass.ai"
+  },
+  "skills": [
+    {
+      "description": "Breakpoints, stepping, and inspection for Lua programs across the bundled 5.1-5.5 and LuaJIT runtimes.",
+      "id": "lua-debugging",
+      "name": "Lua debugging",
+      "tags": [
+        "mcp",
+        "moonwalk"
+      ]
+    }
+  ],
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "https://qompass.ai/extensions/mcp-interface/v1",
+      "protocolVersion": "1.0",
+      "url": "/opt/moonwalk/bin/moonwalk"
+    }
+  ],
+  "version": "2.3.0"
+}
