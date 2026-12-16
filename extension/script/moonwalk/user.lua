@@ -4,7 +4,9 @@
 -- is trusted user code (like an init.lua): it typically requires
 -- `moonwalk.formatters` / `moonwalk.hooks` and registers customizations.
 --
--- Lookup order: `$MOONWALK_INIT`, then `$HOME/.config/moonwalk/init.lua`.
+-- Lookup order: `$MOONWALK_INIT`, then `$XDG_CONFIG_HOME/moonwalk/init.lua`
+-- (falling back to `$HOME/.config/moonwalk/init.lua` when XDG_CONFIG_HOME
+-- is unset, empty, or relative).
 -- Absence is fine; load errors are logged, never fatal.
 
 local log = require('common.log')
@@ -20,11 +22,15 @@ function m.load_once()
     loaded = true
     local path = os.getenv('MOONWALK_INIT')
     if not path or path == '' then
-        local home = os.getenv('HOME')
-        if not home or home == '' then
-            return
+        local config_home = os.getenv('XDG_CONFIG_HOME')
+        if not config_home or config_home == '' or config_home:sub(1, 1) ~= '/' then
+            local home = os.getenv('HOME')
+            if not home or home == '' then
+                return
+            end
+            config_home = home .. '/.config'
         end
-        path = home .. '/.config/moonwalk/init.lua'
+        path = config_home .. '/moonwalk/init.lua'
     end
     local chunk, err = loadfile(path)
     if not chunk then
